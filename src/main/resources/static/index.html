@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+<div class="nav-logo">
+    <i class="fas fa-book-open"></i>
+    <span>VISHWAKARMA INSTITUTE OF TECHNOLOGY</span>
+</div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#books" class="nav-link">Books</a>
+                <a href="#search" class="nav-link">Search</a>
+                <a href="#transactions" class="nav-link">My Account</a>
+                <a href="#login" class="nav-link" id="login-link">Login</a>
+                <a href="#register" class="nav-link" id="register-link">Register</a>
+            </div>
+            <div class="nav-toggle" id="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Welcome to the VIT Library 🏫📖</h1>
+                <p>Discover, borrow, and explore thousands of books. Manage your reading journey with ease.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('books')">Browse Books</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('search')">Search Catalog</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-books"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Register</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-username">Username</label>
+                    <input type="text" id="register-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email</label>
+                    <input type="email" id="register-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-firstname">First Name</label>
+                    <input type="text" id="register-firstname" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-lastname">Last Name</label>
+                    <input type="text" id="register-lastname" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-role">Role</label>
+                    <select id="register-role" required>
+                        <option value="">Select Role</option>
+                        <option value="STUDENT">Student</option>
+                        <option value="TEACHER">Teacher</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Books Section -->
+    <section id="books" class="books-section">
+        <div class="container">
+            <h2>Featured Books</h2>
+            <div class="books-grid" id="books-grid">
+                <!-- Books will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="search-section">
+        <div class="container">
+            <h2>Search Books</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Search by title, author, or subject...">
+                    <button class="search-btn" onclick="searchBooks()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-filters">
+                    <select id="filter-subject">
+                        <option value="">All Subjects</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Mathematics">Mathematics</option>
+                        <option value="Literature">Literature</option>
+                        <option value="History">History</option>
+                    </select>
+                    <select id="filter-availability">
+                        <option value="">All Books</option>
+                        <option value="available">Available Only</option>
+                    </select>
+                </div>
+            </div>
+            <div class="search-results" id="search-results">
+                <!-- Search results will be displayed here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Transactions Section -->
+    <section id="transactions" class="transactions-section">
+        <div class="container">
+            <h2>My Account</h2>
+            <div class="account-tabs">
+                <button class="tab-btn active" onclick="showTab('borrowed')">Borrowed Books</button>
+                <button class="tab-btn" onclick="showTab('reserved')">Reserved Books</button>
+                <button class="tab-btn" onclick="showTab('history')">Borrowing History</button>
+                <button class="tab-btn" onclick="showTab('fines')">Fines</button>
+            </div>
+            <div class="tab-content" id="borrowed-tab">
+                <div class="transactions-list" id="borrowed-books">
+                    <!-- Borrowed books will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-content" id="reserved-tab" style="display: none;">
+                <div class="transactions-list" id="reserved-books">
+                    <!-- Reserved books will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-content" id="history-tab" style="display: none;">
+                <div class="transactions-list" id="borrowing-history">
+                    <!-- Borrowing history will be loaded here -->
+                </div>
+            </div>
+            <div class="tab-content" id="fines-tab" style="display: none;">
+                <div class="fines-container" id="fines-list">
+                    <!-- Fines will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Vishwakarma University</h3>
+                    <p>Empowering education through digital library management.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#books">Books</a></li>
+                        <li><a href="#search">Search</a></li>
+                        <li><a href="#transactions">My Account</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: vitlibrary@example.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Vishwakarma Institute of Technology. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 
